@@ -1,0 +1,199 @@
+/* ==========================================================================
+   BorderVision AI - design tokens.
+   Every colour, radius, shadow, font and spacing value used by the UI is
+   defined here, once per theme. Components only reference the semantic names
+   (bg-surface, text-fg, border-line, .card, .btn ...), never raw colours.
+   A theme = a [data-theme="id"] block that sets the full token set.
+   ========================================================================== */
+
+/* Shared structural defaults (themes override what they need) */
+:root {
+  --root-fs: 16px;
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --card-backdrop: none;
+  --nav-backdrop: none;
+  --bg-image: none;
+  --border-w: 1px;
+  --btn-primary-bg: var(--primary);
+  --heading-weight: 600;
+  --heading-tracking: -0.01em;
+  --label-font: var(--font-sans);
+  --focus-ring: 2px solid var(--primary);
+  --dur: 160ms;
+}
+
+/* ---------- 1. Glassmorphism: translucent layers, blur, depth ---------- */
+[data-theme="glass"] {
+  color-scheme: dark;
+  --bg: #0a0e1f;
+  --bg-image:
+    radial-gradient(60rem 38rem at 8% -8%, rgba(99,102,241,.50), transparent 60%),
+    radial-gradient(48rem 36rem at 100% 2%, rgba(20,184,166,.36), transparent 58%),
+    radial-gradient(52rem 38rem at 55% 115%, rgba(236,72,153,.28), transparent 60%);
+  --surface: rgba(255,255,255,.07); --card-bg: rgba(255,255,255,.075);
+  --card-backdrop: blur(18px) saturate(150%);
+  --card-border: rgba(255,255,255,.17);
+  --card-shadow: 0 10px 36px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14);
+  --elevated: rgba(30,36,64,.82); --sunken: rgba(0,0,0,.26);
+  --fg: #f6f7ff; --fg2: rgba(236,240,255,.84); --muted: rgba(200,210,238,.62);
+  --line: rgba(255,255,255,.14); --line-strong: rgba(255,255,255,.26);
+  --primary: #9aa6ff; --primary-fg: #0a0e1f; --secondary: #5eead4;
+  --btn-primary-bg: linear-gradient(135deg, #a5b0ff, #7c8cff);
+  --success: #5eead4; --warning: #fcd34d; --danger: #fb7185; --info: #7dd3fc;
+  --chart-1: #9aa6ff; --chart-2: #5eead4; --chart-3: #f9a8d4; --chart-4: #fcd34d; --chart-5: #7dd3fc; --chart-6: #c4b5fd; --chart-7: #86efac; --chart-8: #fdba74;
+  --ov-zone: #fb7185; --ov-zone-idle: #fcd34d; --ov-line: #5eead4; --ov-draft: #fcd34d; --ov-off: #94a3b8;
+  --side-bg: rgba(255,255,255,.06); --side-fg: rgba(236,240,255,.78); --side-active-bg: rgba(154,166,255,.20); --side-active-fg: #fff; --side-border: rgba(255,255,255,.14);
+  --nav-bg: rgba(255,255,255,.06); --nav-backdrop: blur(16px) saturate(140%); --nav-border: rgba(255,255,255,.14);
+  --input-bg: rgba(0,0,0,.28); --thead-bg: rgba(255,255,255,.06); --row-hover: rgba(255,255,255,.06);
+  --modal-bg: rgba(22,26,52,.92); --scrim: rgba(4,6,18,.55);
+  --shadow-sm: 0 2px 10px rgba(0,0,0,.28); --shadow-md: 0 10px 30px rgba(0,0,0,.4); --shadow-lg: 0 24px 60px rgba(0,0,0,.5);
+  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 20px;
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- 2. Classic Dark: restrained control-room ---------- */
+[data-theme="classic-dark"] {
+  color-scheme: dark;
+  --bg: #0e1014; --surface: #151820; --card-bg: #151820; --card-border: #252a35; --card-shadow: none;
+  --elevated: #1c2029; --sunken: #0b0d11;
+  --fg: #e6e8ec; --fg2: #c2c7d0; --muted: #8a92a1;
+  --line: #252a35; --line-strong: #353c4a;
+  --primary: #5b8def; --primary-fg: #ffffff; --secondary: #8a92a1;
+  --success: #3fb97a; --warning: #e0a93b; --danger: #e5534b; --info: #4fb0d6;
+  --chart-1: #5b8def; --chart-2: #3fb97a; --chart-3: #e0a93b; --chart-4: #4fb0d6; --chart-5: #9b8cd9; --chart-6: #e5534b; --chart-7: #7aa6a0; --chart-8: #b0a07a;
+  --ov-zone: #e5534b; --ov-zone-idle: #e0a93b; --ov-line: #4fb0d6; --ov-draft: #e0a93b; --ov-off: #6b7280;
+  --side-bg: #10131a; --side-fg: #9aa2b1; --side-active-bg: #1d2330; --side-active-fg: #ffffff; --side-border: #20252f;
+  --nav-bg: #12151c; --nav-border: #20252f;
+  --input-bg: #0f1218; --thead-bg: #12151c; --row-hover: #1a1e27;
+  --modal-bg: #181c25; --scrim: rgba(0,0,0,.6);
+  --shadow-sm: none; --shadow-md: 0 8px 24px rgba(0,0,0,.45); --shadow-lg: 0 20px 48px rgba(0,0,0,.55);
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px;
+}
+
+/* ---------- 3. Colourful Dark: vibrant, energetic ---------- */
+[data-theme="colorful-dark"] {
+  color-scheme: dark;
+  --bg: #0a0a1f;
+  --bg-image: radial-gradient(44rem 30rem at 100% 0%, rgba(139,92,246,.22), transparent 60%), radial-gradient(40rem 30rem at 0% 100%, rgba(34,211,238,.14), transparent 60%);
+  --surface: #14122e; --card-bg: #14122e; --card-border: #2c2859; --card-shadow: 0 6px 28px -10px rgba(139,92,246,.45);
+  --elevated: #1e1a42; --sunken: #0c0b24;
+  --fg: #f3f1ff; --fg2: #d0ccf2; --muted: #9490c0;
+  --line: #2c2859; --line-strong: #433d8a;
+  --primary: #a78bfa; --primary-fg: #12102b; --secondary: #22d3ee;
+  --btn-primary-bg: linear-gradient(135deg, #a78bfa, #f472b6);
+  --success: #34d399; --warning: #fbbf24; --danger: #fb5a7a; --info: #38bdf8;
+  --chart-1: #a78bfa; --chart-2: #22d3ee; --chart-3: #f472b6; --chart-4: #fbbf24; --chart-5: #34d399; --chart-6: #fb923c; --chart-7: #60a5fa; --chart-8: #e879f9;
+  --ov-zone: #fb5a7a; --ov-zone-idle: #fbbf24; --ov-line: #22d3ee; --ov-draft: #f472b6; --ov-off: #7c78a8;
+  --side-bg: #0f0d26; --side-fg: #a29ed0; --side-active-bg: linear-gradient(90deg, rgba(167,139,250,.30), rgba(244,114,182,.14)); --side-active-fg: #ffffff; --side-border: #25214d;
+  --nav-bg: rgba(15,13,38,.85); --nav-backdrop: blur(10px); --nav-border: #25214d;
+  --input-bg: #0e0c26; --thead-bg: #1a1740; --row-hover: #1c1946;
+  --modal-bg: #1a1740; --scrim: rgba(6,4,24,.65);
+  --shadow-sm: 0 2px 10px rgba(0,0,0,.35); --shadow-md: 0 10px 30px rgba(20,10,60,.6); --shadow-lg: 0 24px 56px rgba(20,10,60,.7);
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  --heading-weight: 700;
+}
+
+/* ---------- 4. VS Code inspired: dense, tool-oriented ---------- */
+[data-theme="vscode"] {
+  color-scheme: dark;
+  --root-fs: 14px;
+  --bg: #1e1e1e; --surface: #252526; --card-bg: #252526; --card-border: #3c3c3c; --card-shadow: none;
+  --elevated: #2d2d30; --sunken: #1b1b1c;
+  --fg: #d4d4d4; --fg2: #bdbdbd; --muted: #8b8b8b;
+  --line: #3c3c3c; --line-strong: #4b4b4b;
+  --primary: #3794ff; --primary-fg: #ffffff; --secondary: #9cdcfe;
+  --success: #89d185; --warning: #d7ba7d; --danger: #f48771; --info: #4fc1ff;
+  --chart-1: #569cd6; --chart-2: #4ec9b0; --chart-3: #ce9178; --chart-4: #dcdcaa; --chart-5: #c586c0; --chart-6: #9cdcfe; --chart-7: #b5cea8; --chart-8: #d16969;
+  --ov-zone: #f48771; --ov-zone-idle: #d7ba7d; --ov-line: #4fc1ff; --ov-draft: #dcdcaa; --ov-off: #6b6b6b;
+  --side-bg: #252526; --side-fg: #a0a0a0; --side-active-bg: #37373d; --side-active-fg: #ffffff; --side-border: #333333;
+  --activity-bg: #333333; --activity-fg: #858585; --activity-active: #ffffff;
+  --status-bg: #007acc; --status-fg: #ffffff;
+  --nav-bg: #2d2d30; --nav-border: #3c3c3c;
+  --input-bg: #3c3c3c; --thead-bg: #2d2d30; --row-hover: #2a2d2e;
+  --modal-bg: #252526; --scrim: rgba(0,0,0,.5);
+  --shadow-sm: none; --shadow-md: 0 4px 14px rgba(0,0,0,.5); --shadow-lg: 0 8px 28px rgba(0,0,0,.6);
+  --radius-sm: 2px; --radius-md: 3px; --radius-lg: 4px;
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --font-display: var(--font-mono); --label-font: var(--font-mono);
+  --heading-weight: 500; --heading-tracking: 0;
+  --focus-ring: 1px solid var(--primary);
+  --dur: 90ms;
+}
+
+/* ---------- 5. Clean Light: enterprise dashboard ---------- */
+[data-theme="clean-light"] {
+  color-scheme: light;
+  --bg: #f3f5f8; --surface: #ffffff; --card-bg: #ffffff; --card-border: #e2e6ec; --card-shadow: 0 1px 2px rgba(16,24,40,.06);
+  --elevated: #ffffff; --sunken: #f6f8fa;
+  --fg: #111827; --fg2: #374151; --muted: #667085;
+  --line: #e2e6ec; --line-strong: #cdd3dc;
+  --primary: #2563eb; --primary-fg: #ffffff; --secondary: #475569;
+  --success: #15803d; --warning: #b45309; --danger: #b91c1c; --info: #0369a1;
+  --chart-1: #2563eb; --chart-2: #0d9488; --chart-3: #d97706; --chart-4: #7c3aed; --chart-5: #db2777; --chart-6: #0891b2; --chart-7: #65a30d; --chart-8: #64748b;
+  --ov-zone: #dc2626; --ov-zone-idle: #d97706; --ov-line: #0891b2; --ov-draft: #d97706; --ov-off: #94a3b8;
+  --side-bg: #ffffff; --side-fg: #475467; --side-active-bg: #eff4ff; --side-active-fg: #1d4ed8; --side-border: #e2e6ec;
+  --nav-bg: #ffffff; --nav-border: #e2e6ec;
+  --input-bg: #ffffff; --thead-bg: #f6f8fa; --row-hover: #f6f8fa;
+  --modal-bg: #ffffff; --scrim: rgba(16,24,40,.45);
+  --shadow-sm: 0 1px 2px rgba(16,24,40,.06); --shadow-md: 0 6px 18px rgba(16,24,40,.10); --shadow-lg: 0 18px 44px rgba(16,24,40,.16);
+  --radius-sm: 6px; --radius-md: 8px; --radius-lg: 12px;
+}
+
+/* ---------- 6. Premium Light: soft, spacious, refined ---------- */
+[data-theme="premium-light"] {
+  color-scheme: light;
+  --bg: #f6f2ec; --bg-image: linear-gradient(180deg, #fbf8f3 0%, #f3eee6 100%);
+  --surface: #fffdf9; --card-bg: #fffdf9; --card-border: #ebe3d6; --card-shadow: 0 14px 34px -18px rgba(70,48,16,.28);
+  --elevated: #ffffff; --sunken: #f5f0e8;
+  --fg: #231e17; --fg2: #4d463b; --muted: #80776a;
+  --line: #ebe3d6; --line-strong: #d9cfbe;
+  --primary: #4338ca; --primary-fg: #ffffff; --secondary: #a8782a;
+  --btn-primary-bg: linear-gradient(135deg, #5b50e0, #3d32b8);
+  --success: #2c7a52; --warning: #a1620c; --danger: #b2403a; --info: #2a6c8c;
+  --chart-1: #4338ca; --chart-2: #a8782a; --chart-3: #2c7a52; --chart-4: #b2403a; --chart-5: #2a6c8c; --chart-6: #8a5ca8; --chart-7: #6d7a2c; --chart-8: #9a8f7e;
+  --ov-zone: #b2403a; --ov-zone-idle: #a1620c; --ov-line: #2a6c8c; --ov-draft: #a8782a; --ov-off: #a39a8b;
+  --side-bg: #fffdf9; --side-fg: #6d6457; --side-active-bg: #efecff; --side-active-fg: #3730a3; --side-border: #ebe3d6;
+  --nav-bg: rgba(251,248,243,.85); --nav-backdrop: blur(8px); --nav-border: #ebe3d6;
+  --input-bg: #ffffff; --thead-bg: #f8f3ea; --row-hover: #f8f3ea;
+  --modal-bg: #fffdf9; --scrim: rgba(35,30,23,.4);
+  --shadow-sm: 0 2px 8px -2px rgba(70,48,16,.14); --shadow-md: 0 14px 34px -14px rgba(70,48,16,.3); --shadow-lg: 0 30px 70px -24px rgba(70,48,16,.4);
+  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 22px;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --heading-weight: 600; --heading-tracking: 0;
+  --dur: 220ms;
+}
+
+/* ---------- 7. High Contrast: accessibility first ---------- */
+[data-theme="high-contrast"] {
+  color-scheme: dark;
+  --bg: #000000; --surface: #000000; --card-bg: #000000; --card-border: #ffffff; --card-shadow: none;
+  --elevated: #0d0d0d; --sunken: #141414;
+  --fg: #ffffff; --fg2: #ffffff; --muted: #d4d4d4;
+  --line: #ffffff; --line-strong: #ffffff;
+  --primary: #ffd400; --primary-fg: #000000; --secondary: #4dd2ff;
+  --success: #3dff9a; --warning: #ffb000; --danger: #ff6b6b; --info: #4dd2ff;
+  --chart-1: #ffd400; --chart-2: #4dd2ff; --chart-3: #ff6b6b; --chart-4: #3dff9a; --chart-5: #ff9cf0; --chart-6: #ffffff; --chart-7: #ffb000; --chart-8: #b399ff;
+  --ov-zone: #ff6b6b; --ov-zone-idle: #ffb000; --ov-line: #4dd2ff; --ov-draft: #ffd400; --ov-off: #bdbdbd;
+  --side-bg: #000000; --side-fg: #ffffff; --side-active-bg: #ffd400; --side-active-fg: #000000; --side-border: #ffffff;
+  --nav-bg: #000000; --nav-border: #ffffff;
+  --input-bg: #000000; --thead-bg: #1a1a1a; --row-hover: #1f1f1f;
+  --modal-bg: #000000; --scrim: rgba(0,0,0,.85);
+  --shadow-sm: none; --shadow-md: none; --shadow-lg: none;
+  --radius-sm: 3px; --radius-md: 4px; --radius-lg: 6px;
+  --border-w: 2px; --heading-weight: 700;
+  --focus-ring: 3px solid #ffd400;
+}
+
+/* ------------------------------ density & motion ------------------------------ */
+html { --spacing: 0.25rem; }
+html[data-theme="vscode"] { --spacing: 0.2rem; }
+html[data-theme="premium-light"] { --spacing: 0.27rem; }
+html[data-density="compact"] { --spacing: 0.2rem; }
+html[data-density="comfortable"] { --spacing: 0.29rem; }
+html[data-motion="reduced"] { --dur: 0ms; }
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important;
+}

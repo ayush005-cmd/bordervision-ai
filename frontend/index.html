@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BorderVision AI</title>
+    <script>
+      /* Apply the saved appearance before first paint so a refresh never flashes the wrong theme. */
+      (function () {
+        try {
+          var a = JSON.parse(localStorage.getItem("bordervision.appearance.v1") || "null") || {};
+          var r = document.documentElement;
+          r.setAttribute("data-theme", a.theme || "classic-dark");
+          r.setAttribute("data-density", a.density || "default");
+          r.setAttribute("data-motion", a.motion === "reduced" ? "reduced" : "full");
+        } catch (e) { document.documentElement.setAttribute("data-theme", "classic-dark"); }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

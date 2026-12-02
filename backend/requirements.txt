@@ -1,0 +1,28 @@
+# Web / API / database
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+pydantic>=2.7
+pydantic-settings>=2.3
+python-multipart>=0.0.9
+
+# Video input (Milestone 2)
+opencv-python-headless>=4.9
+numpy>=1.26
+
+# Object detection (Milestone 3): pretrained YOLO, CPU by default.
+# imageio-ffmpeg supplies a static ffmpeg binary when the system has none,
+# used to write browser-playable H.264 annotated output.
+ultralytics>=8.4.215
+imageio-ffmpeg>=0.5
+
+# Multi-object tracking (Milestone 4): ByteTrack is bundled in ultralytics but needs
+# 'lap' (linear assignment). Pinned here because the server never auto-installs packages.
+lap>=0.5.12
+
+
+# Reports (Milestone 9): PDF generation, pure Python, no external services.
+reportlab>=4.0
+
+# Authentication and security (Milestone 12): encryption of camera credentials at rest. Passwords use hashlib.scrypt (standard library).
+cryptography>=42

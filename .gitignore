@@ -1,0 +1,50 @@
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+
+# Runtime database
+data/*.db
+data/*.db-*
+*.sqlite
+*.sqlite-*
+
+# Runtime generated data
+data/videos/*
+data/events/*
+data/analyses/*
+!data/videos/.gitkeep
+!data/events/.gitkeep
+!data/analyses/.gitkeep
+
+# Model files
+models/*
+!models/.gitkeep
+!models/bordervision_yolo11n.pt
+
+# Evaluation / training artifacts
+bordervision_eval/
+runs/
+
+# Logs / temporary files
+*.log
+*.tmp
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets / runtime keys
+data/.secret_key
+
+# Ultralytics sample dataset
+backend/datasets/coco8/
